@@ -1,7 +1,7 @@
 #!/bin/bash
 # Apply configs/default.packages.txt on top of a device defconfig.
 # Usage: apply-default-packages.sh <device>
-#   device: mt2500 | mt6000 | easepi
+#   device: mt2500 | mt6000 | gl1800 | easepi
 
 set -euo pipefail
 
@@ -16,13 +16,16 @@ CONFIG_TARGET_mediatek_filogic_DEVICE_glinet_gl-mt2500-airoha=y"
   [mt6000]="CONFIG_TARGET_mediatek=y
 CONFIG_TARGET_mediatek_filogic=y
 CONFIG_TARGET_mediatek_filogic_DEVICE_glinet_gl-mt6000=y"
+  [gl1800]="CONFIG_TARGET_qualcommax=y
+CONFIG_TARGET_qualcommax_ipq60xx=y
+CONFIG_TARGET_qualcommax_ipq60xx_DEVICE_glinet_gl-ax1800=y"
   [easepi]="CONFIG_TARGET_rockchip=y
 CONFIG_TARGET_rockchip_armv8=y
 CONFIG_TARGET_rockchip_armv8_DEVICE_linkease_easepi-r1=y"
 )
 
 if [[ -z "$DEVICE" || -z "${TARGET_SEED[$DEVICE]:-}" ]]; then
-  echo "Usage: $0 <mt2500|mt6000|easepi>"
+  echo "Usage: $0 <mt2500|mt6000|gl1800|easepi>"
   exit 1
 fi
 

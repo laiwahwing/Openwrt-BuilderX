@@ -11,6 +11,7 @@ on:
         options:
           - mt2500
           - mt6000
+          - gl1800
           - easepi
       repo_branch:
         description: ImmortalWrt branch to compile
@@ -80,6 +81,7 @@ jobs:
           case "$DEVICE" in
             mt2500) resolved="configs/mt2500.config" ;;
             mt6000) resolved="configs/mt6000.config" ;;
+            gl1800) resolved="configs/gl1800.config" ;;
             easepi) resolved="configs/easepi.config" ;;
             *)
               echo "Unknown device: $DEVICE"
@@ -262,6 +264,7 @@ jobs:
             echo "## Flash"
             echo "- **EasePi R1 (rockchip):** upload \`*-sysupgrade.img.gz\` and run \`sysupgrade -n -F /tmp/firmware.bin\`"
             echo "- **MT2500 / MT6000 (mediatek):** upload \`*-sysupgrade.bin\` and run \`sysupgrade -n /tmp/firmware.bin\`"
+            echo "- **GL-AX1800 (qualcommax):** upload \`*-sysupgrade.bin\` and run \`sysupgrade -n /tmp/firmware.bin\`"
           } > "$RUNNER_TEMP/release-notes.md"
           echo "notes=$RUNNER_TEMP/release-notes.md" >> "$GITHUB_OUTPUT"
 
