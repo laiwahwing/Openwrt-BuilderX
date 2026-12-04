@@ -15,6 +15,8 @@
 
 > **不含 shadowsocks-rust**：`shadowsocks-rust` 依赖 `rust/host` 主机编译器，而 `openwrt-25.12` 的 rust 1.96.0 需要从 rust-lang CI 拉预编译 LLVM（该产物已 404，上游失效），会导致编译失败。SS 出站请用固件里已有的 **sing-box / xray-core**；确实需要 ss-rust 可在设备上 `apk add shadowsocks-rust-sslocal`。
 
+> **不含 smartdns-ui**：独立 WebUI `smartdns-ui` 依赖 `rust-bindgen/host`，同样会拉起 rust 并触发上述 LLVM 404。`smartdns` 核心和 LuCI 配置页（`luci-app-smartdns`）仍保留。
+
 ## 使用方法
 
 1. 在 GitHub 仓库 **Actions** 页面选择 **Build OpenWrt**。
