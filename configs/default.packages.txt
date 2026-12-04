@@ -6,6 +6,8 @@
 # 注意: 不含 shadowsocks-rust —— 它依赖 rust/host 主机编译器, 而 ImmortalWrt openwrt-25.12
 # 的 rust 1.96.0 需要从 rust-lang CI 下载预编译 LLVM (当前 404, 上游已失效)。
 # SS 出站需求可用已包含的 sing-box / xray-core 代替; 需要 ss-rust 可在设备上 apk add。
+# 同样不含 smartdns-ui 及其 WebUI: smartdns-ui 依赖 rust-bindgen/host -> rust/host, 会触发同一个 LLVM 404。
+# smartdns 核心与 LuCI 配置页 (luci-app-smartdns) 仍然保留。
 bash
 chinadns-ng
 cloudflared
@@ -29,7 +31,6 @@ luci-app-passwall_INCLUDE_V2ray_Geoview
 luci-app-passwall_INCLUDE_V2ray_Plugin
 luci-app-passwall_INCLUDE_Xray
 luci-app-smartdns
-luci-app-smartdns_INCLUDE_WebUI
 luci-app-vlmcsd
 luci-app-vnstat2
 luci-app-zerotier
@@ -56,7 +57,6 @@ rsync
 simple-obfs-client
 sing-box
 smartdns
-smartdns-ui
 tcping
 unzip
 v2ray-geoip
