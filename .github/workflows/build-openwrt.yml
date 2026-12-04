@@ -63,6 +63,17 @@ jobs:
           sudo timedatectl set-timezone "$TZ"
           sudo chown -R "$USER:$USER" "$GITHUB_WORKSPACE"
 
+      - name: Configure ccache
+        run: |
+          mkdir -p "$HOME/.ccache"
+          if command -v ccache >/dev/null 2>&1; then
+            ccache --max-size=3G || true
+            ccache --set-config=compression=true || true
+          fi
+          echo "CCACHE_DIR=$HOME/.ccache" >> "$GITHUB_ENV"
+          echo "CCACHE_COMPRESS=1" >> "$GITHUB_ENV"
+          echo "CCACHE_MAXSIZE=3G" >> "$GITHUB_ENV"
+
       - name: Clone ImmortalWrt source
         run: |
           git clone --depth=1 -b "$REPO_BRANCH" "$REPO_URL" "$BUILD_DIR"
@@ -168,6 +179,17 @@ jobs:
           make download -j"$(nproc)"
           find dl -size -1024c -exec rm -f {} \;
 
+      - name: Cache host tools and toolchain
+        id: tccache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ env.BUILD_DIR }}/staging_dir/host
+            ${{ env.BUILD_DIR }}/staging_dir/toolchain-*
+          key: tc-${{ runner.os }}-${{ env.DEVICE }}-${{ hashFiles(format('configs/{0}.config', env.DEVICE)) }}
+          restore-keys: |
+            tc-${{ runner.os }}-${{ env.DEVICE }}-
+
       - name: Compile firmware
         id: compile
         env:
@@ -176,7 +198,9 @@ jobs:
         run: |
           set -euo pipefail
           cd "$BUILD_DIR"
+          ccache -s || true
           make -j"$(nproc)" || make -j1 V=s
+          ccache -s || true
           echo "status=success" >> "$GITHUB_OUTPUT"
 
       - name: Collect firmware artifacts
