@@ -13,6 +13,8 @@
 
 > **GL-AX1800 注意**：ImmortalWrt 官方树不含 QCA NSS 卸载（`qca-nss-drv` / ECM）和 ath11k NSS 补丁，NAT/Wi-Fi 走 CPU 转发，吞吐会低于 lede 的 NSS 固件；本预设面向 ImmortalWrt 官方源的稳定性和可维护性。
 
+> **不含 shadowsocks-rust**：`shadowsocks-rust` 依赖 `rust/host` 主机编译器，而 `openwrt-25.12` 的 rust 1.96.0 需要从 rust-lang CI 拉预编译 LLVM（该产物已 404，上游失效），会导致编译失败。SS 出站请用固件里已有的 **sing-box / xray-core**；确实需要 ss-rust 可在设备上 `apk add shadowsocks-rust-sslocal`。
+
 ## 使用方法
 
 1. 在 GitHub 仓库 **Actions** 页面选择 **Build OpenWrt**。

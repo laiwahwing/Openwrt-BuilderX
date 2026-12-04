@@ -1,8 +1,11 @@
 # 全设备共用的额外勾选包（相对各设备官方 defconfig）
 # 来源: ImmortalWrt 官方 feed（packages / luci）内可选包
-# 由 scripts/ci/apply-default-packages.sh 应用到 mt2500 / mt6000 / easepi
+# 由 scripts/ci/apply-default-packages.sh 应用到 mt2500 / mt6000 / gl1800 / easepi
 
 ## 应用
+# 注意: 不含 shadowsocks-rust —— 它依赖 rust/host 主机编译器, 而 ImmortalWrt openwrt-25.12
+# 的 rust 1.96.0 需要从 rust-lang CI 下载预编译 LLVM (当前 404, 上游已失效)。
+# SS 出站需求可用已包含的 sing-box / xray-core 代替; 需要 ss-rust 可在设备上 apk add。
 bash
 chinadns-ng
 cloudflared
@@ -19,8 +22,6 @@ luci-app-openclash
 luci-app-package-manager
 luci-app-passwall
 luci-app-passwall_INCLUDE_Haproxy
-luci-app-passwall_INCLUDE_Shadowsocks_Rust_Client
-luci-app-passwall_INCLUDE_Shadowsocks_Rust_Server
 luci-app-passwall_INCLUDE_Simple_Obfs
 luci-app-passwall_INCLUDE_SingBox
 luci-app-passwall_INCLUDE_V2ray_Geodata
@@ -52,8 +53,6 @@ luci-theme-material
 microsocks
 nlbwmon
 rsync
-shadowsocks-rust-sslocal
-shadowsocks-rust-ssserver
 simple-obfs-client
 sing-box
 smartdns
